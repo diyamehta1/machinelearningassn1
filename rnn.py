@@ -31,12 +31,13 @@ class RNN(nn.Module):
 
     def forward(self, inputs):
         # [to fill] obtain hidden layer representation (https://pytorch.org/docs/stable/generated/torch.nn.RNN.html)
-        _, hidden = 
+        out, hidden = self.rnn(inputs)
         # [to fill] obtain output layer representations
-
+        out_layer = self.W(out)
         # [to fill] sum over output 
-
+        summed_out = torch.sum(out_layer, dim=0)
         # [to fill] obtain probability dist.
+        predicted_vector = self.softmax(summed_out)
 
         return predicted_vector
 
